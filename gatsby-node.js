@@ -107,3 +107,15 @@ exports.createResolvers = async ({ createResolvers }) => {
     }
   })
 }
+
+// GitHub Pages has no server-side redirects. Paths that don't exist fall
+// through to 404.html, where the theme's client-side redirect hook applies
+// redirects-list.json. External targets get a static meta-refresh page
+// instead (written by gatsby-plugin-meta-redirect).
+exports.createPages = ({ actions: { createRedirect } }) => {
+  createRedirect({
+    fromPath: '/chat',
+    toPath: 'https://discord.gg/vupEEYd7zh',
+    isPermanent: true
+  })
+}
