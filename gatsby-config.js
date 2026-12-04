@@ -1,15 +1,10 @@
 require('dotenv').config()
 const path = require('path')
 
-const apiMiddleware = require('@dvcorg/websites-server/src/middleware/api')
-const redirectsMiddleware = require('@dvcorg/websites-server/src/middleware/redirects')
-
 const siteMetadata = {
   title: 'Simplifying Machine Learning Model Deployment',
   description: 'Ship, deploy and serve ML models faster',
-  siteUrl: process.env.HEROKU_APP_NAME
-    ? `https://${process.env.HEROKU_APP_NAME}.herokuapp.com`
-    : 'https://mlem.ai',
+  siteUrl: 'https://mlem.ai',
   twitterUsername: '@Iterativeai',
   titleTemplate: '%s | MLEM',
   keywords: [
@@ -45,7 +40,10 @@ const plugins = [
     resolve: '@dvcorg/gatsby-theme-iterative',
     options: {
       simpleLinkerTerms: require('./content/linked-terms'),
-      glossaryInstanceName: false
+      glossaryInstanceName: false,
+      // GitHub Pages can't proxy /pl to Plausible, so load it directly
+      plausibleSrc: 'https://plausible.io/js/plausible.outbound-links.js',
+      plausibleAPI: 'https://plausible.io/api/event'
     }
   },
   {
@@ -117,9 +115,5 @@ module.exports = {
       : true
   },
   plugins,
-  siteMetadata,
-  developMiddleware: app => {
-    app.use(redirectsMiddleware)
-    app.use('/api', apiMiddleware)
-  }
+  siteMetadata
 }

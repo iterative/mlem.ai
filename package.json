@@ -6,8 +6,6 @@
     "build": "gatsby build",
     "develop": "gatsby develop",
     "dev": "gatsby develop",
-    "start": "node ./src/server.js",
-    "heroku-postbuild": "bash node_modules/.bin/heroku-deploy",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "format": "prettier --write",
@@ -27,7 +25,6 @@
   },
   "dependencies": {
     "@dvcorg/gatsby-theme-iterative": "0.3.27",
-    "@dvcorg/websites-server": "0.3.2",
     "@octokit/request": "6.2.8",
     "autoprefixer": "10.5.0",
     "classnames": "2.5.1",
